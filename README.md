@@ -6,9 +6,9 @@
 
 Pick your current role and your target role. Gapless finds the skills in between, matches each one with a free learning resource, and shows real jobs for the target role.
 
-- **Skill gap:** current role → target role → the 5 missing skills, ranked High / Medium / Low, with completed skills sinking to the bottom and progress saved per user.
+- **Skill gap:** current role → target role → the 5 missing skills, ranked High / Medium / Low, with completed skills sinking to the bottom and progress saved per user. When a relevant verified free certificate exists, Gapless adds a sixth top card: **Gapless Found a Free Certificate**.
 - **Resume-aware:** paste a resume and the plan respects what you already know — skills it clearly shows drop out and the next gaps take their place. (Verified live: a Python/Git-heavy resume made both drop out of an IT Support → Software Engineer plan.)
-- **Learning resources, in order:** MIT OpenCourseWare (when genuinely relevant), Wikipedia, YouTube, Open Library, Coursera once at the bottom. No invented courses or URLs — links are resolved server-side from provider APIs or clearly labelled as search links.
+- **Learning resources, in order:** verified free certificate or badge when relevant, MIT OpenCourseWare (when genuinely relevant), Wikipedia, YouTube, Open Library, then Google Skills preferred over Coursera search when it plausibly covers the skill. No invented courses or URLs — certificate links are curated official links checked against provider pages.
 - **Jobs:** real listings via Adzuna, through a server-side proxy.
 - **Learn sheet:** per-skill deep dive; the AI returns topics only, never URLs, and the server resolves real links.
 
@@ -17,9 +17,9 @@ Pick your current role and your target role. Gapless finds the skills in between
 - **iOS:** SwiftUI, Xcode, iOS 17+
 - **Backend:** Supabase — Postgres, Auth, RPC, Edge Functions (Deno / TypeScript)
 - **Data:** curated career directory + O*NET 31.0
-- **AI:** OpenRouter (free models) via Edge Functions
+- **AI:** Groq free tier first when configured, OpenRouter fallback, via Edge Functions
 - **Jobs:** Adzuna API via server-side proxy
-- **Resources:** MIT OCW, Wikipedia, YouTube, Open Library, Coursera
+- **Resources:** verified free certificates/badges, MIT OCW, Wikipedia, YouTube, Open Library, Google Skills, Coursera
 
 ## How it works
 
@@ -33,4 +33,8 @@ Pick your current role and your target role. Gapless finds the skills in between
 
 ## Status
 
-v1.0 (build 1) — code complete on `Gapless_V3`, in TestFlight soft launch. Next: a designer-style UI polish pass (V4) based on real tester feedback — type hierarchy, one spacing system, fewer card shadows. No new features in V4, no logic changes.
+Preparing v1.0 for App Store submission. Current development is on `Gapless_V5`, with designer UI polish, expanded job matching, Google Skills resources, and a verified free-certificate tier.
+
+## Credits
+
+Free-certificate discovery was informed by [PanXProject/awesome-certificates](https://github.com/PanXProject/awesome-certificates), a CC0 community list. Gapless ships a curated subset checked against provider pages rather than scraping the list live.
