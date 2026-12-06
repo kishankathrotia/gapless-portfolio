@@ -6,7 +6,7 @@
 
 Pick your current role and your target role. Gapless finds the skills in between, matches each one with a free learning resource, and shows real jobs for the target role.
 
-- **Skill gap:** current role → target role → the 5 missing skills, ranked High / Medium / Low, with completed skills sinking to the bottom and progress saved per user. When a relevant verified free certificate exists, Gapless adds a sixth top card: **Gapless Found a Free Certificate**.
+- **Skill gap:** current role → target role → the 5 missing skills, ranked High / Medium / Low, with completed skills sinking to the bottom and progress saved per user. When a relevant verified free certificate exists, Gapless adds a sixth top card: **a Free Certificate**.
 - **Resume-aware:** paste a resume and the plan respects what you already know — skills it clearly shows drop out and the next gaps take their place. (Verified live: a Python/Git-heavy resume made both drop out of an IT Support → Software Engineer plan.)
 - **Learning resources, in order:** verified free certificate or badge when relevant, MIT OpenCourseWare (when genuinely relevant), Wikipedia, YouTube, Open Library, then Google Skills preferred over Coursera search when it plausibly covers the skill. No invented courses or URLs — certificate links are curated official links checked against provider pages.
 - **Jobs:** real listings via Adzuna, through a server-side proxy.
