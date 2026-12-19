@@ -69,7 +69,7 @@ Gapless matches skills to real teaching resources from trusted catalogs and APIs
 - **Backend:** Supabase Postgres, Auth, RPC, and Edge Functions in Deno and TypeScript
 - **Data:** curated career directory plus O*NET 31.0
 - **Design:** clean white, signature blue `#189EFF`, capital G logo
-- **Builder credential:** CCDV-F, Claude Certified Developer Foundations
+- **Builder credential:** CCDV-F, Claude Certified Developer Foundations, sponsored through Claude Partner Network
 
 ## 🔐 security, on purpose
 
