@@ -24,6 +24,11 @@ Gapless is for **anyone** changing careers or starting out, including students, 
 
 It is the tool I wished I had during my own job hunt, and my way of helping people how I can.
 
+
+## how Gapless was built
+
+Gapless was built through AI-assisted development. I do not code traditionally. My background is program delivery and AI governance, so I direct AI coding agents, review their work, test every build, and own product, privacy, and quality decisions.
+
 ## 📱 status
 
 | | |
