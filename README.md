@@ -2,39 +2,58 @@
 
 # Gapless
 
-**An iOS app that helps you move from the career you have to the career you want — free.**
+**A free iOS app that turns a career change into a skill plan.**
 
-Pick your current role and your target role. Gapless finds the skills in between, matches each one with a free learning resource, and shows real jobs for the target role.
+Gapless is for anyone changing careers or starting out, including students, stay-at-home parents returning to work, and people between jobs. Enter your current role and your target role. Gapless finds the skills in between, matches one quality free teaching resource per skill, shows relevant jobs, and helps update your resume.
 
-- **Skill gap:** current role → target role → the 5 missing skills, ranked High / Medium / Low, with completed skills sinking to the bottom and progress saved per user. When a relevant verified free certificate exists, Gapless adds a sixth top card: **a Free Certificate**.
-- **Resume-aware:** paste a resume and the plan respects what you already know — skills it clearly shows drop out and the next gaps take their place. (Verified live: a Python/Git-heavy resume made both drop out of an IT Support → Software Engineer plan.)
-- **Learning resources, in order:** verified free certificate or badge when relevant, MIT OpenCourseWare (when genuinely relevant), Wikipedia, YouTube, Open Library, then Google Skills preferred over Coursera search when it plausibly covers the skill. No invented courses or URLs — certificate links are curated official links checked against provider pages.
-- **Jobs:** real listings via Adzuna, through a server-side proxy.
-- **Learn sheet:** per-skill deep dive; the AI returns topics only, never URLs, and the server resolves real links.
-
-## Stack
-
-- **iOS:** SwiftUI, Xcode, iOS 17+
-- **Backend:** Supabase — Postgres, Auth, RPC, Edge Functions (Deno / TypeScript)
-- **Data:** curated career directory + O*NET 31.0
-- **AI:** Groq free tier first when configured, OpenRouter fallback, via Edge Functions
-- **Jobs:** Adzuna API via server-side proxy
-- **Resources:** verified free certificates/badges, MIT OCW, Wikipedia, YouTube, Open Library, Google Skills, Coursera
-
-## How it works
-
-`SkillGapView → skill-path` (directory plan via `get_skill_path`, or an AI plan for roles outside the directory) → resource enrichment with provider rotation and relevance gates → plan cached per user in `skill_gap_cache`. `LearnSkillView → Gemini-OpenRouter-Proxy` for the per-skill Learn sheet. Degree requirements come from the College Scorecard API.
-
-## Security, on purpose
-
-- AI functions require a verified signed-in user token (401 without one); signed-out reads of user tables return empty (RLS verified by live probe).
-- Per-user rate limit, 60 requests/hour, on both AI functions.
-- No keys in client code or the repo — OpenRouter, YouTube, Adzuna and the service-role key live only in Edge Function secrets. The AI never sees a key and never generates a URL.
+It is the tool I wished I had during my own job hunt, and my way of helping people how I can.
 
 ## Status
 
-Preparing v1.0 for App Store submission. Current development is on `Gapless_V5`, with designer UI polish, expanded job matching, Google Skills resources, and a verified free-certificate tier.
+Build 5 was submitted for external TestFlight Beta Review on December 18, 2026. The public TestFlight link is pending Apple approval: https://testflight.apple.com/join/cU9TYpEq
+
+## What it does
+
+- **Skill gap:** current role to target role, missing skills ranked High, Medium, and Low. Checking a skill off completes it, sinks it to the bottom, and updates progress.
+- **One quality resource per skill:** one active teaching resource that teaches the skill in the target role context. Sources vary across a plan. No generic filler, no search pages, no invented courses or URLs.
+- **Free certificates:** when a verified free certificate matches the top skill gap, Gapless surfaces it as its own card.
+- **Degree and license badge:** roles that require a degree, license, or accredited certificate say so clearly, with the specific credential named. If a resume already shows the credential, the badge gives credit instead.
+- **Resume panel:** add or update a resume at the bottom of the Skills page. Check off every skill to unlock a generated updated resume you can copy into a document. Bracketed items are notes for the resume owner to replace.
+- **Resume-aware plans:** paste a resume and the plan respects skills and credentials it clearly shows. The same current and target roles give everyone the same plan unless a resume shows a difference is needed.
+- **Jobs:** relevant listings only, through a server-side Adzuna proxy. No results is fine. Irrelevant results are not.
+- **Privacy:** local plans, progress, and resumes are scoped per account. A new account on the same device never sees another account resume.
+
+## Resources Gapless calls on
+
+Gapless matches skills to real teaching resources from trusted catalogs and APIs:
+
+- **Career data:** O*NET 31.0 Database
+- **Courses and lessons:** MIT OpenCourseWare, Khan Academy, OpenLearn, freeCodeCamp, Microsoft Learn, Cisco NetAcad, HP LIFE, Google Skills
+- **Video teaching:** YouTube, matched to the skill and target role
+- **Open textbooks:** OpenStax, LibreTexts, Wikibooks
+- **Engineering and design:** Onshape, Autodesk Fusion, NASA, FAA
+- **Health and safety:** SAMHSA, CDC, OSHA, ACA
+- **Certificates:** a curated catalog of verified free certificates and badges
+- **Jobs:** Adzuna, through a server-side proxy
+- **AI:** Groq first, OpenRouter fallback, through Supabase Edge Functions. The AI never generates resource URLs.
+
+## Stack
+
+- **iOS:** SwiftUI, Xcode
+- **Backend:** Supabase Postgres, Auth, RPC, and Edge Functions in Deno and TypeScript
+- **Data:** curated career directory plus O*NET 31.0
+- **Design:** clean white, signature blue #189EFF, capital G logo
+
+## Security, on purpose
+
+- No keys in client code or in this repo. Provider keys live only in Supabase Edge Function secrets.
+- AI functions require a verified signed-in user. Signed-out reads of user tables return empty.
+- Per-user and per-IP rate limits on AI and jobs functions.
+- Typed user text is treated as data, not commands, with code-level guardrails around the model.
+- This portfolio repo contains no private app code, keys, or project references.
 
 ## Credits
 
-Free-certificate discovery was informed by [PanXProject/awesome-certificates](https://github.com/PanXProject/awesome-certificates), a CC0 community list. Gapless ships a curated subset checked against provider pages rather than scraping the list live.
+Free certificate discovery was informed by [PanXProject/awesome-certificates](https://github.com/PanXProject/awesome-certificates), a CC0 community list. Gapless ships a curated subset checked against provider pages.
+
+Gapless includes information from the O*NET 31.0 Database by the U.S. Department of Labor, Employment and Training Administration (USDOL/ETA), used under the CC BY 4.0 license. O*NET is a trademark of USDOL/ETA. Gapless has modified and supplemented some of this information. USDOL/ETA has not approved, endorsed, or tested these modifications.
