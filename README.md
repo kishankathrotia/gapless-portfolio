@@ -25,7 +25,7 @@ Gapless is for **anyone** changing careers or starting out, including students, 
 It is the tool I wished I had during my own job hunt, and my way of helping people how I can.
 
 
-## how Gapless was built
+## How Gapless was built
 
 Gapless was built through AI-assisted development. I do not code traditionally. My background is program delivery and AI governance, so I direct AI coding agents, review their work, test every build, and own product, privacy, and quality decisions.
 
@@ -34,7 +34,7 @@ Gapless was built through AI-assisted development. I do not code traditionally. 
 | | |
 |---|---|
 | **Build 5** | Submitted for external TestFlight Beta Review on December 18, 2026 |
-| **Public link** | Pending Apple approval: https://testflight.apple.com/join/cU9TYpEq |
+| **Public link** | https://testflight.apple.com/join/cU9TYpEq |
 | **Price** | Free |
 
 ## What it does
