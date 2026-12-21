@@ -6,7 +6,7 @@
 
 ### A free iOS app that turns a career change into a skill plan.
 
-[![TestFlight](https://img.shields.io/badge/TestFlight-Build%205%20in%20Beta%20Review-189EFF?style=for-the-badge&logo=apple&logoColor=white)](https://testflight.apple.com/join/cU9TYpEq)
+[![TestFlight](https://img.shields.io/badge/TestFlight-Build%208%20in%20Testing-189EFF?style=for-the-badge&logo=apple&logoColor=white)](https://testflight.apple.com/join/cU9TYpEq)
 [![Website](https://img.shields.io/badge/gapless.carrd.co-189EFF?style=for-the-badge&logo=safari&logoColor=white)](https://gapless.carrd.co/)
 [![Privacy](https://img.shields.io/badge/Privacy%20Policy-read-111111?style=for-the-badge)](https://gapless-privacy.carrd.co/)
 [![Free](https://img.shields.io/badge/free-for%20everyone-189EFF?style=for-the-badge)](https://gapless.carrd.co/)
@@ -33,7 +33,7 @@ Gapless was built through AI-assisted development. I do not code traditionally. 
 
 | | |
 |---|---|
-| **Build 5** | Submitted for external TestFlight Beta Review on December 18, 2026 |
+| **Build 8** | Archiving for TestFlight. Earlier builds are in external testing with family and friends |
 | **Public link** | https://testflight.apple.com/join/cU9TYpEq |
 | **Price** | Free |
 
@@ -41,28 +41,39 @@ Gapless was built through AI-assisted development. I do not code traditionally. 
 
 - **Skill gap:** current role to target role, missing skills ranked High, Medium, and Low. Checking a skill off completes it, sinks it to the bottom, and updates progress.
 - **One quality resource per skill:** one active teaching resource that teaches the skill in the target role context. Sources vary across a plan. No generic filler, no search pages, no invented courses or URLs.
-- **Free certificates:** when a verified free certificate matches the top skill gap, Gapless surfaces it as its own card.
+- **Free certificates:** a catalog of 62 free certificates, badges, statements, and awards. When one matches the top skill gap and the target field, Gapless surfaces it as its own card and counts it in progress. Statements are labeled as statements, not certificates.
 - **Degree and license badge:** roles that require a degree, license, or accredited certificate say so clearly, with the specific credential named. If a resume already shows the credential, the badge gives credit instead.
 - **Resume panel:** add or update a resume at the bottom of the Skills page. Check off every skill to unlock a generated updated resume you can copy into a document. Bracketed items are notes for the resume owner to replace.
-- **Resume-aware plans:** paste a resume and the plan respects skills and credentials it clearly shows. The same current and target roles give everyone the same plan unless a resume shows a difference is needed.
+- **Resume-aware plans:** attach a PDF, Word, text, or RTF resume file, or paste the text. A skill clearly shown on the resume is treated as already obtained, left off the gap list, and replaced by the next real gap so the plan still has 5 skills. Mentions without clear evidence do not count. If fewer than 5 real gaps exist, Gapless says so instead of adding filler.
+- **Relevance gate:** every resource is scored in code against the skill and target role. Generic filler is blocked, no resource repeats within a plan across any tier, and each card has one link. No relevant link is better than a wrong one.
+- **Privacy-safe usage counts:** aggregate event counts only, such as plan viewed and skill checked. No names, emails, role text, or resume text in analytics. Apple MetricKit diagnostics stay on device.
 - **Jobs:** relevant listings only, through a server-side Adzuna proxy. No results is fine. Irrelevant results are not.
 - **Privacy:** local plans, progress, and resumes are scoped per account. A new account on the same device never sees another account resume.
 
-## Resources Gapless calls on
+## Resource libraries and sources Gapless calls on
 
-Gapless matches skills to real teaching resources from trusted catalogs and APIs:
+Gapless does not invent courses or URLs. The AI proposes skills only. Resources come from the mapped catalogs below, a gated YouTube teaching-video lookup, and a curated certificate catalog checked against provider pages. Every link must pass a relevance gate in code for that skill and target role.
 
-| type | sources |
+| Type | Sources actually used |
 |---|---|
-| Career data | O*NET 31.0 Database |
-| Courses and lessons | MIT OpenCourseWare, Khan Academy, OpenLearn, freeCodeCamp, Microsoft Learn, Cisco NetAcad, HP LIFE, Google Skills |
-| Video teaching | YouTube, matched to the skill and target role |
-| Open textbooks | OpenStax, LibreTexts, Wikibooks |
-| Engineering and design | Onshape, Autodesk Fusion, NASA, FAA |
-| Health and safety | SAMHSA, CDC, OSHA, ACA |
-| Certificates | Curated catalog of verified free certificates and badges |
-| Jobs | Adzuna, through a server-side proxy |
-| AI | Groq first, OpenRouter fallback, through Supabase Edge Functions. The AI never generates resource URLs. |
+| Career data | O*NET 31.0 Database, curated career directory |
+| Courses and lessons | MIT OpenCourseWare, Khan Academy, OpenLearn (The Open University), freeCodeCamp, Microsoft Learn, Cisco Networking Academy, HP LIFE, Google Skills, Kaggle Learn, Saylor Academy |
+| Marketing and business | HubSpot Academy, Semrush Academy, Canva Design School, Alison, Great Learning, AccountingCoach |
+| Video teaching | YouTube, relevance gated on title, description, skill keywords, and target role. Target mention alone never passes |
+| Open textbooks | OpenStax, Wikibooks |
+| Engineering and design | Onshape, Autodesk Learn (Civil 3D and Fusion), MathWorks MATLAB Academy, NASA, FAA |
+| Mapping and environment | Esri, QGIS, EPA |
+| Health and safety | CDC, SAMHSA, OSHA, American Counseling Association (ACA), AHRQ PSNet, IHI Open School, Joint Commission, CMS, DentalCare, CareQuest |
+| Emergency and fire | FEMA, NFPA, UL Fire Safety Research Institute (UL FSRI) |
+| Food safety | FDA, USDA Food Safety and Inspection Service (FSIS) |
+| Money and tax | IRS, Consumer Financial Protection Bureau (CFPB) |
+| Psychology and global health | Saylor Academy, PAHO Virtual Campus, WHO Academy |
+| AI and data certificates | OpenAI Academy, Anthropic Academy, Postman Academy, Databricks, University of Helsinki Elements of AI, PMI Kickoff, DisasterReady |
+| Education | Google for Education, OpenLearn, College Scorecard, GED Testing Service |
+| Music | musictheory.net |
+| Certificates | Curated catalog of 62 free certificates, badges, statements, and awards, field gated and honestly labeled |
+| Jobs | Adzuna, through a server-side proxy, relevant listings only |
+| AI | Groq first, OpenRouter fallback, through Supabase Edge Functions. The AI never generates resource URLs |
 
 ## Stack
 
@@ -73,7 +84,7 @@ Gapless matches skills to real teaching resources from trusted catalogs and APIs
 - **iOS:** SwiftUI, Xcode
 - **Backend:** Supabase Postgres, Auth, RPC, and Edge Functions in Deno and TypeScript
 - **Data:** curated career directory plus O*NET 31.0
-- **Design:** clean white, signature blue `#189EFF`, capital G logo
+- **Design:** clean white, signature blue `#189EFF` in light mode, deep saturated blue `#0090FF` for the G in dark mode, capital G clipped to transparency with no white square or circle
 - **Builder credential:** CCDV-F, Claude Certified Developer Foundations, sponsored through Claude Partner Network
 
 ## Security, on purpose
