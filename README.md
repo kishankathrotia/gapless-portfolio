@@ -6,7 +6,7 @@
 
 ### A free iOS app that turns a career change into a skill plan.
 
-[![TestFlight](https://img.shields.io/badge/TestFlight-Build%208%20in%20Testing-189EFF?style=for-the-badge&logo=apple&logoColor=white)](https://testflight.apple.com/join/cU9TYpEq)
+[![TestFlight](https://img.shields.io/badge/TestFlight-Recruiting%20testers-189EFF?style=for-the-badge&logo=apple&logoColor=white)](https://testflight.apple.com/join/cU9TYpEq)
 [![Website](https://img.shields.io/badge/gapless.carrd.co-189EFF?style=for-the-badge&logo=safari&logoColor=white)](https://gapless.carrd.co/)
 [![Privacy](https://img.shields.io/badge/Privacy%20Policy-read-111111?style=for-the-badge)](https://gapless-privacy.carrd.co/)
 [![Free](https://img.shields.io/badge/free-for%20everyone-189EFF?style=for-the-badge)](https://gapless.carrd.co/)
@@ -33,7 +33,7 @@ Gapless was built through AI-assisted development. I do not code traditionally. 
 
 | | |
 |---|---|
-| **Build 8** | Archiving for TestFlight. Earlier builds are in external testing with family and friends |
+| **TestFlight** | Recruiting testers publicly. Anyone can join through the public link below |
 | **Public link** | https://testflight.apple.com/join/cU9TYpEq |
 | **Price** | Free |
 
@@ -49,6 +49,18 @@ Gapless was built through AI-assisted development. I do not code traditionally. 
 - **Privacy-safe usage counts:** aggregate event counts only, such as plan viewed and skill checked. No names, emails, role text, or resume text in analytics. Apple MetricKit diagnostics stay on device.
 - **Jobs:** relevant listings only, through a server-side Adzuna proxy. No results is fine. Irrelevant results are not.
 - **Privacy:** local plans, progress, and resumes are scoped per account. A new account on the same device never sees another account resume.
+
+## AI and resume disclosure, in plain terms
+
+- A saved resume is stored in Supabase.
+- When a plan loads, the app sends the resume, the current and target roles, and location to the Gapless server on Supabase.
+- If the career directory or a saved plan covers the request, no resume is sent to an AI provider.
+- If the role is unknown or the directory does not have enough to build the plan, the AI plan request sends the roles and the first 8,000 characters of the resume to Groq first. If Groq is unavailable, it goes to OpenRouter instead.
+- A resume rewrite sends name, email, target role, completed skills, and the first 5,000 characters of the resume to Groq or OpenRouter.
+- With no resume saved, resume help uses a local template and no AI.
+- Learn resources and Jobs do not receive the resume.
+- Gapless does not redact a resume before sending it. Remove home address, phone number, ID numbers, and anything else you do not want sent before adding a resume.
+- I cannot verify how long Groq, OpenRouter, or the model providers behind them retain what they receive.
 
 ## Resource libraries and sources Gapless calls on
 
@@ -74,6 +86,10 @@ Gapless does not invent courses or URLs. The AI proposes skills only. Resources 
 | Certificates | Curated catalog of 62 free certificates, badges, statements, and awards, field gated and honestly labeled |
 | Jobs | Adzuna, through a server-side proxy, relevant listings only |
 | AI | Groq first, OpenRouter fallback, through Supabase Edge Functions. The AI never generates resource URLs |
+
+### No affiliation with listed providers
+
+The providers listed above are not partners of Gapless and do not endorse Gapless. Gapless links out to provider pages. It does not copy or host their course content. Free access to a resource does not mean free reuse of it, so check the provider terms before reusing anything. Provider terms, prices, and availability can change.
 
 ## Stack
 
